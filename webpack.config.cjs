@@ -1,6 +1,14 @@
+const { NormalModuleReplacementPlugin } = require("webpack");
+
 module.exports = {
   mode: "production",
   entry: "./src/main.ts",
+  plugins: [
+    new NormalModuleReplacementPlugin(
+      /[\\/]math-codegen[\\/]lib[\\/]node[\\/]ConstantNode\.js$/,
+      require.resolve("./patches/math-codegen-constant-node.cjs")
+    ),
+  ],
   module: {
     rules: [
       {
